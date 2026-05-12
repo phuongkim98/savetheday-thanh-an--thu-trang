@@ -1,6 +1,6 @@
+```jsx
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-
 
 const images = [
   "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=1400&auto=format&fit=crop",
@@ -24,6 +24,7 @@ export default function WeddingInvitation() {
 
   return (
     <div className="bg-[#fff8f5] text-[#5c4033] overflow-hidden relative font-serif">
+      
       {/* Floating Hearts */}
       {mounted && (
         <div className="fixed inset-0 pointer-events-none z-50 overflow-hidden">
@@ -169,7 +170,9 @@ export default function WeddingInvitation() {
             Gallery
           </p>
 
-          <h2 className="text-5xl font-bold">Beautiful Memories</h2>
+          <h2 className="text-5xl font-bold">
+            Beautiful Memories
+          </h2>
         </div>
 
         <motion.div
@@ -192,39 +195,79 @@ export default function WeddingInvitation() {
         </motion.div>
       </section>
 
-      {/* Timeline */}
-      <section className="py-28 px-6 max-w-5xl mx-auto">
+      {/* Timeline Artwork */}
+      <section className="py-28 px-6 bg-[#fff8f5]">
         <div className="text-center mb-16">
           <p className="uppercase tracking-[5px] text-[#c58f74] mb-4">
             Journey
           </p>
 
-          <h2 className="text-5xl font-bold">Our Timeline</h2>
+          <h2 className="text-5xl font-bold">
+            Our Love Journey
+          </h2>
         </div>
 
-        <div className="space-y-12">
-          {[
-            ["2021", "Lần đầu gặp nhau"],
-            ["2023", "Chính thức yêu nhau"],
-            ["2025", "Cầu hôn"],
-            ["2026", "Về chung một nhà"],
-          ].map(([year, text], index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8 }}
-              viewport={{ once: true }}
-              className="bg-white rounded-[35px] shadow-xl p-8 flex items-center gap-8"
-            >
-              <div className="text-4xl font-bold text-[#c58f74] min-w-[100px]">
-                {year}
-              </div>
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1 }}
+          viewport={{ once: true }}
+          className="max-w-5xl mx-auto relative"
+        >
+          <img
+            src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?q=80&w=1600&auto=format&fit=crop"
+            alt="timeline-art"
+            className="rounded-[40px] shadow-2xl w-full h-[700px] object-cover"
+          />
 
-              <div className="text-xl">{text}</div>
-            </motion.div>
-          ))}
-        </div>
+          <div className="absolute inset-0 bg-black/30 rounded-[40px]" />
+
+          <div className="absolute inset-0 flex flex-col justify-center items-center text-white px-8 text-center">
+            <div className="space-y-10 max-w-2xl">
+
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.2 }}
+              >
+                <h3 className="text-3xl font-bold mb-2">2021</h3>
+                <p className="text-lg">Lần đầu tiên gặp nhau</p>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.4 }}
+              >
+                <h3 className="text-3xl font-bold mb-2">2023</h3>
+                <p className="text-lg">Chính thức yêu nhau</p>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.6 }}
+              >
+                <h3 className="text-3xl font-bold mb-2">2025</h3>
+                <p className="text-lg">
+                  Cầu hôn dưới ánh hoàng hôn
+                </p>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.8 }}
+              >
+                <h3 className="text-3xl font-bold mb-2">2026</h3>
+                <p className="text-lg">
+                  Về chung một nhà 💍
+                </p>
+              </motion.div>
+
+            </div>
+          </div>
+        </motion.div>
       </section>
 
       {/* RSVP */}
@@ -240,7 +283,10 @@ export default function WeddingInvitation() {
           className="max-w-3xl mx-auto relative z-10"
         >
           <div className="text-center mb-12">
-            <h2 className="text-5xl font-bold mb-4">RSVP</h2>
+            <h2 className="text-5xl font-bold mb-4">
+              RSVP
+            </h2>
+
             <p className="text-lg text-white/80">
               Xác nhận tham dự để tụi mình chuẩn bị chu đáo hơn nhé 💌
             </p>
@@ -277,12 +323,16 @@ export default function WeddingInvitation() {
 
       {/* Footer */}
       <footer className="py-14 text-center bg-[#3f2b23] text-white px-6">
-        <h3 className="text-4xl font-bold mb-4">Minh & Linh</h3>
+        <h3 className="text-4xl font-bold mb-4">
+          Minh & Linh
+        </h3>
 
         <p className="text-white/70 text-lg italic">
           Thank you for celebrating with us 💕
         </p>
       </footer>
+
     </div>
   );
 }
+```
