@@ -1,0 +1,288 @@
+import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
+
+
+const images = [
+  "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=1400&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1520854221256-17451cc331bf?q=80&w=1400&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1400&auto=format&fit=crop",
+];
+
+export default function WeddingInvitation() {
+  const [currentImage, setCurrentImage] = useState(0);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+
+    const interval = setInterval(() => {
+      setCurrentImage((prev) => (prev + 1) % images.length);
+    }, 4000);
+
+    return () => clearInterval(interval);
+  }, []);
+
+  return (
+    <div className="bg-[#fff8f5] text-[#5c4033] overflow-hidden relative font-serif">
+      {/* Floating Hearts */}
+      {mounted && (
+        <div className="fixed inset-0 pointer-events-none z-50 overflow-hidden">
+          {[...Array(25)].map((_, i) => (
+            <motion.div
+              key={i}
+              initial={{
+                y: -100,
+                x: Math.random() * 1200,
+                opacity: 0,
+                scale: 0.5,
+              }}
+              animate={{
+                y: 1400,
+                opacity: [0, 1, 1, 0],
+                rotate: 360,
+              }}
+              transition={{
+                duration: 8 + Math.random() * 8,
+                repeat: Infinity,
+                delay: Math.random() * 5,
+              }}
+              className="absolute text-pink-300"
+            >
+              <div
+                style={{ fontSize: `${18 + Math.random() * 20}px` }}
+              >
+                💖
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      )}
+
+      {/* Background Music */}
+      <audio autoPlay loop>
+        <source
+          src="https://www.bensound.com/bensound-music/bensound-romantic.mp3"
+          type="audio/mp3"
+        />
+      </audio>
+
+      {/* Hero Slider */}
+      <section className="relative h-screen flex items-center justify-center overflow-hidden">
+        {images.map((img, index) => (
+          <motion.div
+            key={index}
+            initial={{ opacity: 0 }}
+            animate={{
+              opacity: currentImage === index ? 1 : 0,
+              scale: currentImage === index ? 1 : 1.1,
+            }}
+            transition={{ duration: 1.5 }}
+            className="absolute inset-0"
+          >
+            <img
+              src={img}
+              alt="wedding"
+              className="w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-black/40" />
+          </motion.div>
+        ))}
+
+        <motion.div
+          initial={{ opacity: 0, y: 50 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1.2 }}
+          className="relative z-10 text-center text-white px-6"
+        >
+          <p className="tracking-[8px] uppercase mb-6 text-sm md:text-base">
+            Wedding Invitation
+          </p>
+
+          <h1 className="text-6xl md:text-8xl font-bold mb-6 drop-shadow-2xl">
+            Minh & Linh
+          </h1>
+
+          <p className="text-xl md:text-3xl italic mb-10">
+            Together is a beautiful place to be
+          </p>
+
+          <motion.button
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            className="bg-white/20 backdrop-blur-md border border-white/30 px-10 py-4 rounded-full text-lg"
+          >
+            20 • 12 • 2026
+          </motion.button>
+        </motion.div>
+      </section>
+
+      {/* Couple Intro */}
+      <section className="py-28 px-6 max-w-6xl mx-auto">
+        <motion.div
+          initial={{ opacity: 0, y: 50 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1 }}
+          viewport={{ once: true }}
+          className="grid md:grid-cols-2 gap-14 items-center"
+        >
+          <div>
+            <img
+              src="https://images.unsplash.com/photo-1525258946800-98cfd641d0de?q=80&w=1200&auto=format&fit=crop"
+              alt="couple"
+              className="rounded-[40px] shadow-2xl h-[650px] w-full object-cover"
+            />
+          </div>
+
+          <div>
+            <p className="uppercase tracking-[5px] text-[#c58f74] mb-4">
+              Our Story
+            </p>
+
+            <h2 className="text-5xl font-bold mb-8 leading-tight">
+              A Love Story Written By Destiny
+            </h2>
+
+            <div className="space-y-6 text-lg leading-9 text-[#7a6258]">
+              <p>
+                Chúng mình gặp nhau vào một ngày rất bình thường.
+                Nhưng chẳng ai ngờ rằng, người đối diện lại trở thành
+                người sẽ đi cùng mình suốt cả cuộc đời.
+              </p>
+
+              <p>
+                Sau rất nhiều kỷ niệm, niềm vui và cả những lúc khó khăn,
+                tụi mình đã quyết định cùng nhau xây dựng một mái nhà.
+              </p>
+
+              <p>
+                Và thật hạnh phúc nếu bạn có mặt trong ngày đặc biệt này 💕
+              </p>
+            </div>
+          </div>
+        </motion.div>
+      </section>
+
+      {/* Gallery Slider */}
+      <section className="py-28 bg-[#fff1eb] overflow-hidden">
+        <div className="text-center mb-14 px-6">
+          <p className="uppercase tracking-[5px] text-[#c58f74] mb-4">
+            Gallery
+          </p>
+
+          <h2 className="text-5xl font-bold">Beautiful Memories</h2>
+        </div>
+
+        <motion.div
+          animate={{ x: [0, -1200] }}
+          transition={{
+            repeat: Infinity,
+            duration: 25,
+            ease: "linear",
+          }}
+          className="flex gap-6 w-max px-6"
+        >
+          {[...images, ...images, ...images].map((img, index) => (
+            <img
+              key={index}
+              src={img}
+              alt="gallery"
+              className="w-[350px] h-[500px] rounded-[35px] object-cover shadow-2xl"
+            />
+          ))}
+        </motion.div>
+      </section>
+
+      {/* Timeline */}
+      <section className="py-28 px-6 max-w-5xl mx-auto">
+        <div className="text-center mb-16">
+          <p className="uppercase tracking-[5px] text-[#c58f74] mb-4">
+            Journey
+          </p>
+
+          <h2 className="text-5xl font-bold">Our Timeline</h2>
+        </div>
+
+        <div className="space-y-12">
+          {[
+            ["2021", "Lần đầu gặp nhau"],
+            ["2023", "Chính thức yêu nhau"],
+            ["2025", "Cầu hôn"],
+            ["2026", "Về chung một nhà"],
+          ].map(([year, text], index) => (
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8 }}
+              viewport={{ once: true }}
+              className="bg-white rounded-[35px] shadow-xl p-8 flex items-center gap-8"
+            >
+              <div className="text-4xl font-bold text-[#c58f74] min-w-[100px]">
+                {year}
+              </div>
+
+              <div className="text-xl">{text}</div>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      {/* RSVP */}
+      <section className="py-28 bg-[#5c4033] text-white px-6 relative overflow-hidden">
+        <div className="absolute -top-20 -left-20 w-72 h-72 bg-white/10 rounded-full blur-3xl" />
+        <div className="absolute bottom-0 right-0 w-96 h-96 bg-pink-300/10 rounded-full blur-3xl" />
+
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1 }}
+          viewport={{ once: true }}
+          className="max-w-3xl mx-auto relative z-10"
+        >
+          <div className="text-center mb-12">
+            <h2 className="text-5xl font-bold mb-4">RSVP</h2>
+            <p className="text-lg text-white/80">
+              Xác nhận tham dự để tụi mình chuẩn bị chu đáo hơn nhé 💌
+            </p>
+          </div>
+
+          <form className="space-y-6">
+            <input
+              type="text"
+              placeholder="Tên của bạn"
+              className="w-full p-5 rounded-2xl bg-white/10 border border-white/20 backdrop-blur-md outline-none"
+            />
+
+            <input
+              type="number"
+              placeholder="Số lượng khách"
+              className="w-full p-5 rounded-2xl bg-white/10 border border-white/20 backdrop-blur-md outline-none"
+            />
+
+            <textarea
+              rows={5}
+              placeholder="Lời nhắn gửi"
+              className="w-full p-5 rounded-2xl bg-white/10 border border-white/20 backdrop-blur-md outline-none"
+            />
+
+            <button
+              type="submit"
+              className="w-full bg-white text-[#5c4033] py-5 rounded-2xl text-lg font-semibold hover:scale-[1.02] transition"
+            >
+              Xác nhận tham dự
+            </button>
+          </form>
+        </motion.div>
+      </section>
+
+      {/* Footer */}
+      <footer className="py-14 text-center bg-[#3f2b23] text-white px-6">
+        <h3 className="text-4xl font-bold mb-4">Minh & Linh</h3>
+
+        <p className="text-white/70 text-lg italic">
+          Thank you for celebrating with us 💕
+        </p>
+      </footer>
+    </div>
+  );
+}
